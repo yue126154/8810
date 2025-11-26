@@ -9,18 +9,54 @@
     <meta property="og:image" content="/images/sunlight.jpg">
   </head>
   <body>
-    <h1>Haikus for Mona</h1>
-    <div>
-      <% for(var i=0; i < haikus.length; i++) { %>
-        <img
-          class="mona-images"
-          src="images/<%= haikus[i].image %>" />
-        <div 
-          class="haiku-containers">
-          <p 
-            class="haikus"
-          ><%- haikus[i].text %></p>
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">AI 助手</p>
+        <h1>一句话生成短视频的 TG 机器人</h1>
+        <p class="subtitle">发送一句话给 Telegram Bot，或直接在网页上生成 5 秒竖屏短视频。</p>
+      </div>
+      <div class="bot-card">
+        <p class="bot-title">Telegram 机器人</p>
+        <p class="bot-body">使用指令 <code>/video</code> 或 <code>/v</code> 即可生成短视频，例如：</p>
+        <code class="bot-command">/video 日落下的海浪，镜头慢慢推近</code>
+        <p class="bot-foot">将机器人邀请到群组，也可以私聊使用。</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="form-card">
+        <p class="eyebrow">网页体验</p>
+        <h2>一句话生成 5 秒竖屏视频</h2>
+        <p class="subtitle">输入创意句子，点击生成，几秒后即可预览并下载。</p>
+        <form id="video-form">
+          <label for="prompt">你的创意句子</label>
+          <textarea id="prompt" name="prompt" rows="3" placeholder="例如：漫天星空下的小木屋，灯光温暖"></textarea>
+          <button type="submit">生成短视频</button>
+          <p class="helper-text" id="status-text">等待输入中...</p>
+        </form>
+        <div class="video-preview" id="video-preview" hidden>
+          <p class="eyebrow">生成结果</p>
+          <video id="result-video" controls playsinline></video>
+          <a id="download-link" class="download" download="ai-short-video.mp4">下载视频</a>
         </div>
-      <% } %>
-    </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">示例</p>
+      <h2>Haikus for Mona</h2>
+      <div class="gallery">
+        <% for(var i=0; i < haikus.length; i++) { %>
+          <div class="gallery-card">
+            <img
+              class="mona-images"
+              src="images/<%= haikus[i].image %>" />
+            <p class="haikus"><%- haikus[i].text %></p>
+          </div>
+        <% } %>
+      </div>
+    </section>
+
+    <script src="/js/main.js"></script>
+  </body>
 </html>
